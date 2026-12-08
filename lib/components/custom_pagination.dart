@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:uikit_1/color.dart';
+import 'package:uikit_1/colors.dart';
 import 'package:uikit_1/components/custom_button.dart';
 import 'package:uikit_1/logg.dart';
 import 'package:uikit_1/typography.dart';
@@ -10,7 +10,7 @@ import 'package:vize/vize.dart';
 // Автор создания: 1
 
 class CustomPagination extends StatefulWidget {
-  final ValueChanged<int> onChanged; // Действие при свайпе
+  final ValueChanged<int> onChanged; // Действие при смене страницы
   final VoidCallback? onFinish; // Действие при нажатии на кнопку
   final int current; // Текущий индекс
 
@@ -21,20 +21,29 @@ class CustomPagination extends StatefulWidget {
 }
 
 class _CustomPaginationState extends State<CustomPagination> with LoggingMixin<CustomPagination> {
+  // Переключение страницы в зависимости от направления свайпа
+  // Входные параметры: данные жеста
+  // Действие: изменение индекса страницы
   void _onSwipe(DragEndDetails details) {
     final double speed = details.primaryVelocity ?? 0;
+
     if (speed < 0 && widget.current < 2) {
+      logInfo('Свайп', 'Переход на следующую страницу');
       widget.onChanged(widget.current + 1);
     } else if (speed > 0 && widget.current > 0) {
+      logInfo('Свайп', 'Переход на предыдущую страницу');
       widget.onChanged(widget.current - 1);
     }
   }
 
-  Widget _dot(double current) {
+  // Создание индикатора страницы
+  // Входные параметры: индекс страницы
+  // Выходные данные: индикатор с учетом активности страницы
+  Widget _dot(int current) {
     return Container(
       width: 10.fw,
       height: 10.fh,
-      decoration: BoxDecoration(shape: BoxShape.circle, color: current == widget.current ? pink : pink.withOpacity(0.2)),
+      decoration: BoxDecoration(shape: BoxShape.circle, color: current == widget.current ? pink : pink.withOpacity(0.35)),
     );
   }
 
@@ -47,6 +56,7 @@ class _CustomPaginationState extends State<CustomPagination> with LoggingMixin<C
               ? CustomButton(width: 210.fw, text: 'Lets combat!', onTap: widget.onFinish)
               : GestureDetector(
                   onTap: () {
+                    logInfo('Нажатие', 'Произошло нажатие на Skip');
                     widget.onChanged.call(2);
                   },
                   child: Text('Skip', style: poppins_bold.copyWith(color: pink)),

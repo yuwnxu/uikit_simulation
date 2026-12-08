@@ -1,6 +1,7 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
-import 'package:uikit_1/color.dart';
+import 'package:uikit_1/colors.dart';
 import 'package:uikit_1/logg.dart';
 import 'package:uikit_1/typography.dart';
 import 'package:vize/vize.dart';
@@ -21,14 +22,13 @@ class CustomTimer extends StatefulWidget {
 }
 
 class _CustomTimerState extends State<CustomTimer> with LoggingMixin<CustomTimer> {
-  Timer? _timer;
-  int seconds = 0;
+  Timer? _timer; // Объект таймера
+  int seconds = 0; // Количество прошедших секунд
 
   @override
   void initState() {
     super.initState();
     if (widget.isRunning) _start();
-    if (!widget.isRunning) _stop();
   }
 
   @override
@@ -44,7 +44,7 @@ class _CustomTimerState extends State<CustomTimer> with LoggingMixin<CustomTimer
     super.dispose();
   }
 
-  // Запуск таймера
+  // Запуск таймера с обновлением времени каждую секунду
   void _start() {
     logInfo('Запуск', 'Таймер запустился');
     _timer = Timer.periodic(Duration(seconds: 1), (_) {
@@ -54,14 +54,15 @@ class _CustomTimerState extends State<CustomTimer> with LoggingMixin<CustomTimer
     });
   }
 
-  // Остановка таймера
+  // Остановка таймера и сброс счетчика секунд
   void _stop() {
     logInfo('Остановка', 'Таймер остановился');
     _timer?.cancel();
     seconds = 0;
   }
 
-  // Формат времени
+  // Преобразование секунд в минуты и секунды
+  // Выходные данные: строка в формате мм:сс
   String time() {
     var minute = (seconds ~/ 60).toString().padLeft(2, '0');
     var second = (seconds % 60).toString().padLeft(2, '0');
@@ -74,7 +75,7 @@ class _CustomTimerState extends State<CustomTimer> with LoggingMixin<CustomTimer
       children: [
         Container(
           width: widget.width,
-          padding: po(t: 7.fh, b: 16.fh),
+          padding: po(t: 7.fh, b: 15.82.fh),
           decoration: BoxDecoration(gradient: main_gradient, borderRadius: BorderRadius.circular(10.r)),
           child: Column(
             children: [

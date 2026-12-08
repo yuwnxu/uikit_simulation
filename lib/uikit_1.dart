@@ -7,7 +7,7 @@ library;
 // Использование библиотеки можно посмотреть в проекте storybook
 
 // Экспорт цветов
-export 'color.dart';
+export 'colors.dart';
 
 // Экспорт типографики
 export 'typography.dart';

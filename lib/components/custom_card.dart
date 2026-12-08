@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:uikit_1/color.dart';
+import 'package:uikit_1/colors.dart';
 import 'package:uikit_1/logg.dart';
 import 'package:uikit_1/typography.dart';
 import 'package:vize/vize.dart';
@@ -13,7 +13,7 @@ class CustomCard extends StatefulWidget {
   final String label; // Заголовок
   final String text; // Основной текст
   final String icon; // Путь к иконке
-  final String image; // Путь к картике
+  final String image; // Путь к картинке
   final VoidCallback? onTap; // Действие при нажатии
 
   const CustomCard({super.key, required this.label, required this.text, required this.icon, required this.image, this.onTap});
@@ -26,7 +26,7 @@ class _CustomCardState extends State<CustomCard> with LoggingMixin<CustomCard> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: po(l: 24.fw, t: 30.fh, b: 20.fh, r: 33.fw),
+      padding: po(l: 24.fw, t: 30.fh, b: 16.73.fh, r: 7.15.fw),
       decoration: BoxDecoration(gradient: main_gradient, borderRadius: BorderRadius.circular(10.r)),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,

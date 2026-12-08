@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
-import 'package:uikit_1/color.dart';
+import 'package:uikit_1/colors.dart';
 import 'package:uikit_1/components/custom_sheet.dart';
 import 'package:uikit_1/logg.dart';
 import 'package:uikit_1/typography.dart';
@@ -14,7 +14,7 @@ import 'package:vize/vize.dart';
 class CustomSelect extends StatefulWidget {
   final List<String> items; // Список пунктов
   final String current; // Выбранный пункт
-  final ValueChanged<String> onTap; // Действие при нажатии
+  final ValueChanged<String> onTap; // Действие при выборе пункта
   final String label; // Текст для заголовка
 
   const CustomSelect({super.key, required this.items, required this.current, required this.onTap, required this.label});
@@ -24,6 +24,7 @@ class CustomSelect extends StatefulWidget {
 }
 
 class _CustomSelectState extends State<CustomSelect> with LoggingMixin<CustomSelect> {
+  // Открытие BottomSheet со списком доступных пунктов
   void _openSheet() {
     showMaterialModalBottomSheet(
       context: context,

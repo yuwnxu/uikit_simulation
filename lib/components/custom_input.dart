@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:uikit_1/color.dart';
+import 'package:uikit_1/colors.dart';
 import 'package:uikit_1/logg.dart';
 import 'package:uikit_1/typography.dart';
 import 'package:vize/vize.dart';
 
-// Основое текстовое поле проекта
+// Состояния текстового поля
+enum InputState { normal, error }
+
+// Основное текстовое поле проекта
 // Дата создания: 20-11-2026
 // Автор создания: 1
-
-// Состояние поля
-enum InputState { normal, error }
 
 class CustomInput extends StatefulWidget {
   final InputState state; // Состояние поля
@@ -27,7 +27,7 @@ class CustomInput extends StatefulWidget {
 class _CustomInputState extends State<CustomInput> with LoggingMixin<CustomInput> {
   @override
   Widget build(BuildContext context) {
-    final bool hasError = InputState.error == widget.state;
+    final bool hasError = InputState.error == widget.state; // Наличие ошибки
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

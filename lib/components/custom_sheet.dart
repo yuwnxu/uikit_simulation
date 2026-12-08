@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:uikit_1/color.dart';
+import 'package:uikit_1/colors.dart';
 import 'package:uikit_1/logg.dart';
 import 'package:uikit_1/typography.dart';
 import 'package:vize/vize.dart';
@@ -11,7 +11,7 @@ import 'package:vize/vize.dart';
 class CustomSheet extends StatefulWidget {
   final List<String> items; // Список пунктов
   final String current; // Выбранный пункт
-  final ValueChanged<String> onTap; // Действие при нажатии
+  final ValueChanged<String> onTap; // Действие при выборе пункта
 
   const CustomSheet({super.key, required this.items, required this.current, required this.onTap});
 
@@ -20,9 +20,13 @@ class CustomSheet extends StatefulWidget {
 }
 
 class _CustomSheetState extends State<CustomSheet> with LoggingMixin<CustomSheet> {
+  // Создание пункта списка с выделением выбранного значения
+  // Входные параметры: название пункта
+  // Выходные данные: виджет пункта списка
   Widget _item(String item) {
     return GestureDetector(
       onTap: () {
+        logInfo('Нажатие', 'Выбран пункт: $item');
         widget.onTap(item);
       },
       child: Text(item, style: poppins_reg.copyWith(color: item == widget.current ? pink : black)),
