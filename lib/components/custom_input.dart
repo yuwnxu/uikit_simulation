@@ -24,19 +24,7 @@ class CustomInput extends StatefulWidget {
   State<CustomInput> createState() => _CustomInputState();
 }
 
-class _CustomInputState extends State<CustomInput> {
-  @override
-  void initState() {
-    super.initState();
-    Logging().info('CustomInput', 'Создание', 'Текстовое поле создано');
-  }
-
-  @override
-  void dispose() {
-    Logging().info('CustomInput', 'Уничтожение', 'Текстовое поле уничтожено');
-    super.dispose();
-  }
-
+class _CustomInputState extends State<CustomInput> with LoggingMixin<CustomInput> {
   @override
   Widget build(BuildContext context) {
     final bool hasError = InputState.error == widget.state;
@@ -49,7 +37,7 @@ class _CustomInputState extends State<CustomInput> {
           style: poppins_reg,
           decoration: InputDecoration.collapsed(hintText: widget.hint, hintStyle: poppins_reg),
           onTap: () {
-            Logging().info('CustomInput', 'Нажатие', 'Произошло нажатие на текстовое поле');
+            logTap('Произошло нажатие на текстовое поле');
           },
         ),
         SizedBox(height: 8.fh),

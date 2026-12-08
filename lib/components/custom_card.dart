@@ -22,19 +22,7 @@ class CustomCard extends StatefulWidget {
   State<CustomCard> createState() => _CustomCardState();
 }
 
-class _CustomCardState extends State<CustomCard> {
-  @override
-  void initState() {
-    super.initState();
-    Logging().info('CustomLogout', 'Создание', 'Карточка создана');
-  }
-
-  @override
-  void dispose() {
-    Logging().info('CustomLogout', 'Уничтожение', 'Карточка уничтожена');
-    super.dispose();
-  }
-
+class _CustomCardState extends State<CustomCard> with LoggingMixin<CustomCard> {
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -55,7 +43,7 @@ class _CustomCardState extends State<CustomCard> {
               SizedBox(height: 42.fh),
               GestureDetector(
                 onTap: () {
-                  Logging().info('CustomLogout', 'Нажатие', 'Произошло нажатие на иконку');
+                  logTap('Произошло нажатие на иконку');
                   widget.onTap?.call();
                 },
                 child: SvgPicture.asset(widget.icon, width: 14.fw, height: 9.fh),

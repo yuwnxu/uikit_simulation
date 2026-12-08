@@ -17,27 +17,20 @@ class CustomCheckbox extends StatefulWidget {
   State<CustomCheckbox> createState() => _CustomCheckboxState();
 }
 
-class _CustomCheckboxState extends State<CustomCheckbox> {
+class _CustomCheckboxState extends State<CustomCheckbox> with LoggingMixin<CustomCheckbox> {
   late bool _isChecked;
 
   @override
   void initState() {
     super.initState();
     _isChecked = widget.isChecked;
-    Logging().info('CustomCheckbox', 'Создание', 'Чекбокс создан');
-  }
-
-  @override
-  void dispose() {
-    Logging().info('CustomCheckbox', 'Уничтожение', 'Чекбокс уничтожен');
-    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        Logging().info('CustomCheckbox', 'Нажатие', 'Произошло нажатие на чекбокс');
+        logTap('Произошло нажатие на чекбокс');
         setState(() {
           _isChecked = !_isChecked;
         });

@@ -19,19 +19,7 @@ class CustomSheet extends StatefulWidget {
   State<CustomSheet> createState() => _CustomSheetState();
 }
 
-class _CustomSheetState extends State<CustomSheet> {
-  @override
-  void initState() {
-    super.initState();
-    Logging().info('CustomSheet', 'Создание', 'Всплывающее окно создано');
-  }
-
-  @override
-  void dispose() {
-    Logging().info('CustomSheet', 'Уничтожение', 'Всплывающее окно уничтожено');
-    super.dispose();
-  }
-
+class _CustomSheetState extends State<CustomSheet> with LoggingMixin<CustomSheet> {
   Widget _item(String item) {
     return GestureDetector(
       onTap: () {

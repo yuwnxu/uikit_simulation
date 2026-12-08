@@ -20,19 +20,7 @@ class CustomPagination extends StatefulWidget {
   State<CustomPagination> createState() => _CustomPaginationState();
 }
 
-class _CustomPaginationState extends State<CustomPagination> {
-  @override
-  void initState() {
-    super.initState();
-    Logging().info('CustomPagination', 'Создание', 'Индексация страниц создана');
-  }
-
-  @override
-  void dispose() {
-    Logging().info('CustomPagination', 'Уничтожение', 'Индексация страниц уничтожена');
-    super.dispose();
-  }
-
+class _CustomPaginationState extends State<CustomPagination> with LoggingMixin<CustomPagination> {
   void _onSwipe(DragEndDetails details) {
     final double speed = details.primaryVelocity ?? 0;
     if (speed < 0 && widget.current < 2) {

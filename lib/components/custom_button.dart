@@ -19,24 +19,12 @@ class CustomButton extends StatefulWidget {
   State<CustomButton> createState() => _CustomButtonState();
 }
 
-class _CustomButtonState extends State<CustomButton> {
-  @override
-  void initState() {
-    super.initState();
-    Logging().info('CustomButton', 'Создание', 'Кнопка создана');
-  }
-
-  @override
-  void dispose() {
-    Logging().info('CustomButton', 'Уничтожение', 'Кнопка уничтожена');
-    super.dispose();
-  }
-
+class _CustomButtonState extends State<CustomButton> with LoggingMixin<CustomButton> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        Logging().info('CustomButton', 'Нажатие', 'Произошло нажатие на кнопку');
+        logTap('Произошло нажатие на кнопку');
         widget.onTap?.call();
       },
       child: Container(

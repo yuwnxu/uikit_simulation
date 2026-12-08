@@ -20,14 +20,13 @@ class CustomTimer extends StatefulWidget {
   State<CustomTimer> createState() => _CustomTimerState();
 }
 
-class _CustomTimerState extends State<CustomTimer> {
+class _CustomTimerState extends State<CustomTimer> with LoggingMixin<CustomTimer> {
   Timer? _timer;
   int seconds = 0;
 
   @override
   void initState() {
     super.initState();
-    Logging().info('CustomTimer', 'Создание', 'Таймер создан');
     if (widget.isRunning) _start();
     if (!widget.isRunning) _stop();
   }
@@ -42,13 +41,12 @@ class _CustomTimerState extends State<CustomTimer> {
   @override
   void dispose() {
     _timer?.cancel();
-    Logging().info('CustomTimer', 'Уничтожение', 'Таймер уничтожен');
     super.dispose();
   }
 
   // Запуск таймера
   void _start() {
-    Logging().info('CustomTimer', 'Запуск', 'Таймер запустился');
+    logInfo('Запуск', 'Таймер запустился');
     _timer = Timer.periodic(Duration(seconds: 1), (_) {
       setState(() {
         seconds++;
@@ -58,7 +56,7 @@ class _CustomTimerState extends State<CustomTimer> {
 
   // Остановка таймера
   void _stop() {
-    Logging().info('CustomTimer', 'Остановка', 'Таймер остановился');
+    logInfo('Остановка', 'Таймер остановился');
     _timer?.cancel();
     seconds = 0;
   }

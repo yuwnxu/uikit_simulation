@@ -18,24 +18,12 @@ class CustomLogout extends StatefulWidget {
   State<CustomLogout> createState() => _CustomLogoutState();
 }
 
-class _CustomLogoutState extends State<CustomLogout> {
-  @override
-  void initState() {
-    super.initState();
-    Logging().info('CustomLogout', 'Создание', 'Кнопка выхода создана');
-  }
-
-  @override
-  void dispose() {
-    Logging().info('CustomLogout', 'Уничтожение', 'Кнопка выхода уничтожена');
-    super.dispose();
-  }
-
+class _CustomLogoutState extends State<CustomLogout> with LoggingMixin<CustomLogout> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        Logging().info('CustomLogout', 'Нажатие', 'Произошло нажатие на кнопку выхода');
+        logTap('Произошло нажатие на кнопку выхода');
         widget.onTap?.call();
       },
       child: Row(

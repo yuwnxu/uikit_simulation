@@ -23,19 +23,7 @@ class CustomSelect extends StatefulWidget {
   State<CustomSelect> createState() => _CustomSelectState();
 }
 
-class _CustomSelectState extends State<CustomSelect> {
-  @override
-  void initState() {
-    super.initState();
-    Logging().info('CustomSelect', 'Создание', 'Выпадающий список создан');
-  }
-
-  @override
-  void dispose() {
-    Logging().info('CustomSelect', 'Уничтожение', 'Выпадающий список уничтожен');
-    super.dispose();
-  }
-
+class _CustomSelectState extends State<CustomSelect> with LoggingMixin<CustomSelect> {
   void _openSheet() {
     showMaterialModalBottomSheet(
       context: context,
@@ -48,7 +36,7 @@ class _CustomSelectState extends State<CustomSelect> {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        Logging().info('CustomSelect', 'Нажатие', 'Произошло нажатие на выпадающий список');
+        logTap('Произошло нажатие на выпадающий список');
         _openSheet();
       },
       child: SizedBox(
