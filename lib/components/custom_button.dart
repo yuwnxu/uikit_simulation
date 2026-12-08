@@ -24,7 +24,7 @@ class _CustomButtonState extends State<CustomButton> with LoggingMixin<CustomBut
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        logTap('Произошло нажатие на кнопку');
+        logInfo('Нажатие', 'Произошло нажатие на кнопку');
         widget.onTap?.call();
       },
       child: Container(

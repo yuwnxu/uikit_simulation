@@ -36,7 +36,7 @@ class _CustomSelectState extends State<CustomSelect> with LoggingMixin<CustomSel
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        logTap('Произошло нажатие на выпадающий список');
+        logInfo('Нажатие', 'Произошло нажатие на выпадающий список');
         _openSheet();
       },
       child: SizedBox(

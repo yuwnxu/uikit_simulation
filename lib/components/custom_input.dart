@@ -37,7 +37,7 @@ class _CustomInputState extends State<CustomInput> with LoggingMixin<CustomInput
           style: poppins_reg,
           decoration: InputDecoration.collapsed(hintText: widget.hint, hintStyle: poppins_reg),
           onTap: () {
-            logTap('Произошло нажатие на текстовое поле');
+            logInfo('Нажатие', 'Произошло нажатие на текстовое поле');
           },
         ),
         SizedBox(height: 8.fh),

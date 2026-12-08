@@ -30,7 +30,7 @@ class _CustomCheckboxState extends State<CustomCheckbox> with LoggingMixin<Custo
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        logTap('Произошло нажатие на чекбокс');
+        logInfo('Нажатие', 'Произошло нажатие на чекбокс');
         setState(() {
           _isChecked = !_isChecked;
         });

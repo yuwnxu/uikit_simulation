@@ -23,7 +23,7 @@ class _CustomLogoutState extends State<CustomLogout> with LoggingMixin<CustomLog
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        logTap('Произошло нажатие на кнопку выхода');
+        logInfo('Нажатие', 'Произошло нажатие на кнопку выхода');
         widget.onTap?.call();
       },
       child: Row(

@@ -43,7 +43,7 @@ class _CustomCardState extends State<CustomCard> with LoggingMixin<CustomCard> {
               SizedBox(height: 42.fh),
               GestureDetector(
                 onTap: () {
-                  logTap('Произошло нажатие на иконку');
+                  logInfo('Нажатие', 'Произошло нажатие на иконку');
                   widget.onTap?.call();
                 },
                 child: SvgPicture.asset(widget.icon, width: 14.fw, height: 9.fh),
