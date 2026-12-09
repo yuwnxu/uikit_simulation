@@ -12,83 +12,75 @@ import 'package:vize/vize.dart';
 
 class CustomTimer extends StatefulWidget {
   final double width; // Ширина
-  final VoidCallback? onTap; // Действие при нажатии
-  final bool isRunning; // Флаг: включен ли таймер
+  final bool isRunning; // Состояние таймера
 
-  const CustomTimer({super.key, required this.width, this.onTap, required this.isRunning});
+  const CustomTimer({super.key, required this.width, required this.isRunning});
 
   @override
   State<CustomTimer> createState() => _CustomTimerState();
 }
 
-class _CustomTimerState extends State<CustomTimer> with LoggingMixin<CustomTimer> {
-  Timer? _timer; // Объект таймера
-  int seconds = 0; // Количество прошедших секунд
+class _CustomTimerState extends State<CustomTimer> with Log<CustomTimer> {
+  Timer? timer; // Объект таймера
+  int seconds = 0; // Количество секунд
 
   @override
   void initState() {
     super.initState();
-    if (widget.isRunning) _start();
+    if (widget.isRunning) updateTimer();
   }
 
   @override
-  void didUpdateWidget(covariant CustomTimer oldWidget) {
+  void didUpdateWidget(CustomTimer oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.isRunning && !oldWidget.isRunning) _start();
-    if (!widget.isRunning && oldWidget.isRunning) _stop();
+    if (widget.isRunning != oldWidget.isRunning) updateTimer();
   }
 
   @override
   void dispose() {
-    _timer?.cancel();
+    timer?.cancel();
     super.dispose();
   }
 
-  // Запуск таймера с обновлением времени каждую секунду
-  void _start() {
-    logInfo('Запуск', 'Таймер запустился');
-    _timer = Timer.periodic(Duration(seconds: 1), (_) {
-      setState(() {
-        seconds++;
+  // Запуск или остановка таймера
+  void updateTimer() {
+    if (widget.isRunning) {
+      logInfo('Запуск', 'Таймер запустился');
+      timer = Timer.periodic(Duration(seconds: 1), (_) {
+        setState(() {
+          seconds++;
+        });
       });
-    });
-  }
-
-  // Остановка таймера и сброс счетчика секунд
-  void _stop() {
-    logInfo('Остановка', 'Таймер остановился');
-    _timer?.cancel();
-    seconds = 0;
+    } else {
+      logInfo('Остановка', 'Таймер остановился');
+      timer?.cancel();
+      seconds = 0;
+    }
   }
 
   // Преобразование секунд в минуты и секунды
-  // Выходные данные: строка в формате мм:сс
   String time() {
     var minute = (seconds ~/ 60).toString().padLeft(2, '0');
     var second = (seconds % 60).toString().padLeft(2, '0');
-    return ('$minute:$second');
+    return '$minute:$second';
   }
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Container(
-          width: widget.width,
-          padding: po(t: 7.fh, b: 15.82.fh),
-          decoration: BoxDecoration(gradient: main_gradient, borderRadius: BorderRadius.circular(10.r)),
-          child: Column(
-            children: [
-              Text(
-                'Timer',
-                style: poppins_reg.copyWith(fontSize: 12.fh, letterSpacing: 0.3, color: Colors.white),
-              ),
-              SizedBox(height: 14.fh),
-              Text(time(), style: poppins_bold.copyWith(fontSize: 30.fh, letterSpacing: 0.3)),
-            ],
+    return Container(
+      width: widget.width,
+      padding: po(t: 7.fh, b: 15.82.fh),
+      decoration: BoxDecoration(gradient: main_gradient, borderRadius: BorderRadius.circular(10.r)),
+      child: Column(
+        children: [
+          Text(
+            'Timer',
+            style: poppins_reg.copyWith(fontSize: 12.fh, letterSpacing: 0.3, color: Colors.white),
           ),
-        ),
-      ],
+          SizedBox(height: 14.fh),
+          Text(time(), style: poppins_bold.copyWith(fontSize: 30.fh, letterSpacing: 0.3)),
+        ],
+      ),
     );
   }
 }

@@ -1,12 +1,12 @@
 import 'package:flutter/widgets.dart';
 import 'package:logger/logger.dart';
 
-// Логирование событий компонентов
+// Логирование событий различного уровня
 // Дата создания: 08-12-2026
 // Автор создания: 1
 
-mixin LoggingMixin<T extends StatefulWidget> on State<T> {
-  static final _logger = Logger();
+mixin Log<T extends StatefulWidget> on State<T> {
+  var log = Logger();
 
   // Форматирование сообщения
   // Параметры: событие, детали
@@ -31,20 +31,20 @@ mixin LoggingMixin<T extends StatefulWidget> on State<T> {
   // Параметры: событие, детали
   // Действие: лог в консоль
   void logInfo(String event, String details) {
-    _logger.i(_format(event, details));
+    log.i(_format(event, details));
   }
 
   // Лог уровня debug
   // Параметры: событие, детали
   // Действие: лог в консоль
   void logDebug(String event, String details) {
-    _logger.d(_format(event, details));
+    log.d(_format(event, details));
   }
 
   // Лог уровня error
   // Параметры: событие, детали, ошибка
   // Действие: лог в консоль
   void logError(String event, String details, Object error) {
-    _logger.e(_format(event, details), error: error);
+    log.e(_format(event, details), error: error);
   }
 }

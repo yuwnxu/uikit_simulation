@@ -23,7 +23,7 @@ class CustomSelect extends StatefulWidget {
   State<CustomSelect> createState() => _CustomSelectState();
 }
 
-class _CustomSelectState extends State<CustomSelect> with LoggingMixin<CustomSelect> {
+class _CustomSelectState extends State<CustomSelect> with Log<CustomSelect> {
   // Открытие BottomSheet со списком доступных пунктов
   void _openSheet() {
     showMaterialModalBottomSheet(

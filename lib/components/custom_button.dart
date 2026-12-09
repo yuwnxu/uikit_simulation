@@ -19,7 +19,7 @@ class CustomButton extends StatefulWidget {
   State<CustomButton> createState() => _CustomButtonState();
 }
 
-class _CustomButtonState extends State<CustomButton> with LoggingMixin<CustomButton> {
+class _CustomButtonState extends State<CustomButton> with Log<CustomButton> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(

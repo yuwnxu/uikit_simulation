@@ -1,49 +1,41 @@
 import 'package:flutter/material.dart';
+import 'package:expandable_page_view/expandable_page_view.dart';
 import 'package:uikit_1/colors.dart';
 import 'package:uikit_1/components/custom_button.dart';
 import 'package:uikit_1/logg.dart';
 import 'package:uikit_1/typography.dart';
 import 'package:vize/vize.dart';
 
-// Универсальный компонент индексации страниц
+// Универсальный компонент пагинации
 // Дата создания: 20-11-2026
 // Автор создания: 1
 
 class CustomPagination extends StatefulWidget {
-  final ValueChanged<int> onChanged; // Действие при смене страницы
-  final VoidCallback? onFinish; // Действие при нажатии на кнопку
-  final int current; // Текущий индекс
+  final List<Widget> pages; // Список страниц
+  final VoidCallback? onFinish; // Действие при завершении
 
-  const CustomPagination({super.key, required this.onChanged, this.onFinish, required this.current});
+  const CustomPagination({super.key, required this.pages, this.onFinish});
 
   @override
   State<CustomPagination> createState() => _CustomPaginationState();
 }
 
-class _CustomPaginationState extends State<CustomPagination> with LoggingMixin<CustomPagination> {
-  // Переключение страницы в зависимости от направления свайпа
-  // Входные параметры: данные жеста
-  // Действие: изменение индекса страницы
-  void _onSwipe(DragEndDetails details) {
-    final double speed = details.primaryVelocity ?? 0;
+class _CustomPaginationState extends State<CustomPagination> with Log<CustomPagination> {
+  final PageController controller = PageController();
+  int current = 0; // Текущий индекс страницы
 
-    if (speed < 0 && widget.current < 2) {
-      logInfo('Свайп', 'Переход на следующую страницу');
-      widget.onChanged(widget.current + 1);
-    } else if (speed > 0 && widget.current > 0) {
-      logInfo('Свайп', 'Переход на предыдущую страницу');
-      widget.onChanged(widget.current - 1);
-    }
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
   }
 
   // Создание индикатора страницы
-  // Входные параметры: индекс страницы
-  // Выходные данные: индикатор с учетом активности страницы
-  Widget _dot(int current) {
+  Widget _dot(int index) {
     return Container(
       width: 10.fw,
       height: 10.fh,
-      decoration: BoxDecoration(shape: BoxShape.circle, color: current == widget.current ? pink : pink.withOpacity(0.35)),
+      decoration: BoxDecoration(shape: BoxShape.circle, color: index == current ? pink : pink.withOpacity(0.35)),
     );
   }
 
@@ -51,33 +43,39 @@ class _CustomPaginationState extends State<CustomPagination> with LoggingMixin<C
   Widget build(BuildContext context) {
     return Column(
       children: [
+        ExpandablePageView(
+          controller: controller,
+          children: widget.pages,
+          onPageChanged: (index) {
+            logInfo('Смена страницы', 'Открыта страница $index');
+            setState(() {
+              current = index;
+            });
+          },
+        ),
         Center(
-          child: widget.current == 2
+          child: current == 2
               ? CustomButton(width: 210.fw, text: 'Lets combat!', onTap: widget.onFinish)
               : GestureDetector(
                   onTap: () {
                     logInfo('Нажатие', 'Произошло нажатие на Skip');
-                    widget.onChanged.call(2);
+                    controller.jumpToPage(2);
                   },
                   child: Text('Skip', style: poppins_bold.copyWith(color: pink)),
                 ),
         ),
         SizedBox(height: 10.fh),
-        GestureDetector(
-          onHorizontalDragEnd: _onSwipe,
-          behavior: HitTestBehavior.opaque,
-          child: SizedBox(
-            height: 50.fh,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                _dot(0),
-                SizedBox(width: 10.fw),
-                _dot(1),
-                SizedBox(width: 10.fw),
-                _dot(2),
-              ],
-            ),
+        SizedBox(
+          height: 50.fh,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              _dot(0),
+              SizedBox(width: 10.fw),
+              _dot(1),
+              SizedBox(width: 10.fw),
+              _dot(2),
+            ],
           ),
         ),
       ],

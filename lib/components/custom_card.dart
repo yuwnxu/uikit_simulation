@@ -22,7 +22,7 @@ class CustomCard extends StatefulWidget {
   State<CustomCard> createState() => _CustomCardState();
 }
 
-class _CustomCardState extends State<CustomCard> with LoggingMixin<CustomCard> {
+class _CustomCardState extends State<CustomCard> with Log<CustomCard> {
   @override
   Widget build(BuildContext context) {
     return Container(

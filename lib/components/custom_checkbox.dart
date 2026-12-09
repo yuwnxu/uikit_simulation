@@ -10,15 +10,14 @@ import 'package:vize/vize.dart';
 
 class CustomCheckbox extends StatefulWidget {
   final bool isChecked; // Начальное состояние чекбокса
-  final ValueChanged<bool>? onChanged; // Действие при изменении состояния
 
-  const CustomCheckbox({super.key, required this.isChecked, this.onChanged});
+  const CustomCheckbox({super.key, required this.isChecked});
 
   @override
   State<CustomCheckbox> createState() => _CustomCheckboxState();
 }
 
-class _CustomCheckboxState extends State<CustomCheckbox> with LoggingMixin<CustomCheckbox> {
+class _CustomCheckboxState extends State<CustomCheckbox> with Log<CustomCheckbox> {
   late bool _isChecked; // Текущее состояние чекбокса
 
   @override

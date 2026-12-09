@@ -5,7 +5,7 @@ import 'package:uikit_1/typography.dart';
 import 'package:vize/vize.dart';
 
 // Состояния текстового поля
-enum InputState { normal, error }
+enum InputState { normal }
 
 // Основное текстовое поле проекта
 // Дата создания: 20-11-2026
@@ -16,19 +16,16 @@ class CustomInput extends StatefulWidget {
   final TextEditingController? controller; // Контроллер
   final String hint; // Текст-подсказка
   final double width; // Ширина
-  final String? errorText; // Текст ошибки
 
-  const CustomInput({super.key, this.controller, required this.hint, required this.width, required this.state, this.errorText});
+  const CustomInput({super.key, this.controller, required this.hint, required this.width, required this.state});
 
   @override
   State<CustomInput> createState() => _CustomInputState();
 }
 
-class _CustomInputState extends State<CustomInput> with LoggingMixin<CustomInput> {
+class _CustomInputState extends State<CustomInput> with Log<CustomInput> {
   @override
   Widget build(BuildContext context) {
-    final bool hasError = InputState.error == widget.state; // Наличие ошибки
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -44,10 +41,8 @@ class _CustomInputState extends State<CustomInput> with LoggingMixin<CustomInput
         Container(
           width: widget.width,
           height: 1.fh,
-          decoration: BoxDecoration(gradient: hasError ? null : main_gradient, color: hasError ? error : null),
+          decoration: BoxDecoration(gradient: main_gradient),
         ),
-        if (hasError) SizedBox(height: 5.fh),
-        if (hasError) Text(widget.errorText ?? '', style: poppins_reg.copyWith(color: error)),
       ],
     );
   }

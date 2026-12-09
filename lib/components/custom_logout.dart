@@ -18,7 +18,7 @@ class CustomLogout extends StatefulWidget {
   State<CustomLogout> createState() => _CustomLogoutState();
 }
 
-class _CustomLogoutState extends State<CustomLogout> with LoggingMixin<CustomLogout> {
+class _CustomLogoutState extends State<CustomLogout> with Log<CustomLogout> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
